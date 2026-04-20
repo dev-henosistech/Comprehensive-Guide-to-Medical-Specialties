@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedSpecialties — Comprehensive Medical Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #162032;
+      --teal: #0ea5c8;
+      --teal-light: #67d9f0;
+      --gold: #e8b84b;
+      --cream: #f7f4ef;
+      --white: #ffffff;
+      --text-primary: #0d1b2a;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(13,27,42,0.06), 0 1px 2px rgba(13,27,42,0.04);
+      --shadow-md: 0 4px 16px rgba(13,27,42,0.10), 0 2px 6px rgba(13,27,42,0.06);
+      --shadow-lg: 0 12px 40px rgba(13,27,42,0.15), 0 4px 12px rgba(13,27,42,0.08);
+      --radius: 12px;
+      --radius-lg: 18px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      background: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 2px solid rgba(14,165,200,0.3);
+    }
+    nav {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--white); text-decoration: none;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.1rem;
+    }
+    .logo span { color: var(--teal-light); }
+
+    .nav-center {
+      display: flex; gap: 6px;
+    }
+    .nav-tab {
+      background: none; border: none;
+      color: rgba(255,255,255,0.65);
+      padding: 8px 16px; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .nav-tab:hover, .nav-tab.active {
+      background: rgba(14,165,200,0.15);
+      color: var(--teal-light);
+    }
+    .nav-badge {
+      background: var(--teal); color: white;
+      font-size: 0.7rem; padding: 2px 7px;
+      border-radius: 20px; margin-left: 6px;
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+      .nav-center { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 72px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14,165,200,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,165,200,0.12);
+      border: 1px solid rgba(14,165,200,0.3);
+      color: var(--teal-light);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      max-width: 680px; margin: 0 auto 18px;
+    }
+    .hero h1 em { color: var(--teal-light); font-style: normal; }
+    .hero-subtitle {
+      color: rgba(255,255,255,0.6);
+      font-size: 1.05rem; max-width: 560px;
+      margin: 0 auto 40px;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--teal-light); line-height: 1;
+    }
+    .stat-label { color: rgba(255,255,255,0.5); font-size: 0.82rem; margin-top: 4px; }
+
+    /* ── SEARCH & FILTER BAR ── */
+    .controls-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      position: sticky; top: 68px; z-index: 90;
+      box-shadow: var(--shadow-sm);
+    }
+    .controls-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; gap: 14px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      flex: 1; min-width: 220px;
+      position: relative;
+    }
+    .search-wrap i {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted); font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; color: var(--text-primary);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--cream);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(14,165,200,0.12);
+      background: white;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .filter-chips {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .chip {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 16px; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--teal); color: var(--teal); }
+    .chip.active {
+      background: var(--navy); border-color: var(--navy);
+      color: white;
+    }
+    .chip.active.surgical { background: #7c3aed; border-color: #7c3aed; }
+    .chip.active.medical { background: #059669; border-color: #059669; }
+    .chip.active.diagnostic { background: #d97706; border-color: #d97706; }
+    .chip.active.critical { background: #dc2626; border-color: #dc2626; }
+
+    .results-count {
+      font-size: 0.85rem; color: var(--text-muted);
+      white-space: nowrap; margin-left: auto;
+    }
+    .results-count strong { color: var(--text-primary); }
+
+    /* ── MAIN GRID ── */
+    .main-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    /* Section header */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--text-primary);
+    }
+    .view-toggle {
+      display: flex; gap: 4px;
+      background: var(--cream); border-radius: 8px; padding: 3px;
+      border: 1px solid var(--border);
+    }
+    .view-btn {
+      background: none; border: none;
+      padding: 6px 10px; border-radius: 6px;
+      cursor: pointer; color: var(--text-muted);
+      transition: all 0.2s; font-size: 0.9rem;
+    }
+    .view-btn.active { background: white; color: var(--teal); box-shadow: var(--shadow-sm); }
+
+    /* ── SPECIALTY CARDS ── */
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .specialties-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+    .specialties-grid.list-view .specialty-card {
+      display: flex; align-items: center; gap: 20px;
+      padding: 18px 20px;
+    }
+    .specialties-grid.list-view .specialty-card .card-body { flex: 1; }
+    .specialties-grid.list-view .card-tags { display: none; }
+    .specialties-grid.list-view .card-arrow { display: flex !important; }
+
+    .specialty-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .specialty-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .specialty-card[data-category="surgical"]::before { background: #7c3aed; }
+    .specialty-card[data-category="medical"]::before { background: #059669; }
+    .specialty-card[data-category="diagnostic"]::before { background: #d97706; }
+    .specialty-card[data-category="critical"]::before { background: #dc2626; }
+
+    .specialty-card:hover {
+      border-color: transparent;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .specialty-card:hover::before { opacity: 1; }
+
+    .card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+    .card-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .category-surgical .card-icon { background: #ede9fe; color: #7c3aed; }
+    .category-medical .card-icon { background: #d1fae5; color: #059669; }
+    .category-diagnostic .card-icon { background: #fef3c7; color: #d97706; }
+    .category-critical .card-icon { background: #fee2e2; color: #dc2626; }
+
+    .card-title-area { flex: 1; }
+    .card-category-badge {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 2px 8px; border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .category-surgical .card-category-badge { background: #ede9fe; color: #6d28d9; }
+    .category-medical .card-category-badge { background: #d1fae5; color: #047857; }
+    .category-diagnostic .card-category-badge { background: #fef3c7; color: #b45309; }
+    .category-critical .card-category-badge { background: #fee2e2; color: #b91c1c; }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--text-primary); line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.88rem; color: var(--text-secondary);
+      line-height: 1.55; margin-bottom: 14px;
+    }
+    .card-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .card-tag {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.76rem; padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .card-arrow {
+      display: none;
+      align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      background: var(--cream); border-radius: 50%;
+      color: var(--text-muted); font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* ── NO RESULTS ── */
+    .no-results {
+      text-align: center; padding: 80px 20px;
+      grid-column: 1 / -1;
+    }
+    .no-results i { font-size: 3rem; color: var(--border); margin-bottom: 16px; display: block; }
+    .no-results h3 { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .no-results p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(13,27,42,0.6);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 24px 16px;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-overlay.visible { display: block; }
+
+    .modal {
+      background: var(--white);
+      max-width: 860px; margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(13,27,42,0.25);
+      animation: slideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-hero {
+      background: var(--navy);
+      padding: 32px 36px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      width: 36px; height: 36px; border-radius: 50%;
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.2); color: white; }
+
+    .modal-header-inner { display: flex; align-items: center; gap: 18px; }
+    .modal-icon {
+      width: 64px; height: 64px;
+      background: rgba(14,165,200,0.2);
+      border: 2px solid rgba(14,165,200,0.4);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal-light); font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+    .modal-title-area {}
+    .modal-category {
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--teal-light); margin-bottom: 6px;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: white; line-height: 1.2;
+    }
+
+    /* Tab nav inside modal */
+    .modal-tabs {
+      display: flex; gap: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 0 36px;
+      background: white;
+      overflow-x: auto;
+    }
+    .modal-tab {
+      background: none; border: none;
+      padding: 16px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer; transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap; margin-bottom: -1px;
+    }
+    .modal-tab i { margin-right: 7px; }
+    .modal-tab:hover { color: var(--teal); }
+    .modal-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+    /* Tab content */
+    .modal-body { padding: 28px 36px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Overview */
+    .overview-text {
+      font-size: 0.97rem; color: var(--text-secondary);
+      line-height: 1.75; margin-bottom: 24px;
+    }
+    .info-card-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    @media (max-width: 600px) { .info-card-row { grid-template-columns: 1fr; } }
+    .info-mini-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .info-mini-card .imc-label {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text-muted); margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .info-mini-card .imc-value {
+      font-size: 0.88rem; color: var(--text-primary); line-height: 1.55;
+    }
+
+    /* Lists tab */
+    .two-col-lists {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    @media (max-width: 600px) { .two-col-lists { grid-template-columns: 1fr; } }
+    .list-group { }
+    .list-group-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .list-group-title i { color: var(--teal); font-size: 0.9rem; }
+    .list-items { list-style: none; }
+    .list-items li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem; color: var(--text-secondary);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .list-items li:last-child { border-bottom: none; }
+    .list-items li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal); flex-shrink: 0;
+    }
+
+    /* Subspecialties tab */
+    .sub-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .sub-card {
+      background: var(--cream);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.87rem; color: var(--text-primary);
+      font-weight: 500;
+      transition: all 0.2s; cursor: default;
+    }
+    .sub-card:hover { border-color: var(--teal); background: white; }
+    .sub-card i { color: var(--teal); margin-right: 8px; }
+
+    /* Career tab */
+    .career-section { margin-bottom: 22px; }
+    .career-section h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--text-primary); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .career-section h4 i { color: var(--teal); }
+    .career-text {
+      background: var(--cream); border-radius: 10px; padding: 16px;
+      font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65;
+      border-left: 3px solid var(--teal);
+    }
+    .training-steps {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .training-step {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--navy); color: white;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text {
+      font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; padding-top: 4px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      padding: 48px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    .footer-brand .logo { margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.87rem; line-height: 1.65; }
+    .footer-col h4 {
+      color: white; font-size: 0.88rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 9px; }
+    .footer-col a {
+      color: rgba(255,255,255,0.5); text-decoration: none;
+      font-size: 0.87rem; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--teal-light); }
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.82rem; }
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      background: rgba(232,184,75,0.1);
+      border: 1px solid rgba(232,184,75,0.25);
+      color: rgba(232,184,75,0.8);
+      padding: 6px 14px; border-radius: 6px;
+    }
+
+    /* ── SCROLL TO TOP ── */
+    #scrollTop {
+      position: fixed; bottom: 28px; right: 28px; z-index: 99;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--navy); border: 2px solid var(--teal);
+      color: var(--teal-light); font-size: 1rem;
+      cursor: pointer; display: none;
+      align-items: center; justify-content: center;
+      transition: all 0.2s; box-shadow: var(--shadow-md);
+    }
+    #scrollTop:hover { background: var(--teal); color: white; }
+    #scrollTop.visible { display: flex; }
+
+    /* ── ANIMATE CARDS ── */
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .specialty-card { animation: cardIn 0.3s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <a href="#" class="logo">
+        <div class="logo-icon"><i class="fas fa-stethoscope"></i></div>
+        Med<span>Specialties</span>
+      </a>
+      <div class="nav-center">
+        <button class="nav-tab active" onclick="switchView('all')">
+          All Specialties <span class="nav-badge" id="navCount">0</span>
+        </button>
+        <button class="nav-tab" onclick="switchView('surgical')">Surgical</button>
+        <button class="nav-tab" onclick="switchView('medical')">Medical</button>
+        <button class="nav-tab" onclick="switchView('diagnostic')">Diagnostic</button>
+        <button class="nav-tab" onclick="switchView('critical')">Critical Care</button>
+      </div>
+      <div style="width:160px;display:flex;justify-content:flex-end;">
+        <span style="font-size:0.8rem;color:rgba(255,255,255,0.45);">Educational Resource</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow"><i class="fas fa-book-medical"></i> Complete Reference Guide</div>
+    <h1>Your Comprehensive Guide to <em>Medical Specialties</em></h1>
+    <p class="hero-subtitle">Explore every major medical field — conditions, procedures, subspecialties, training pathways, and careers — all in one place.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Specialties Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Category Types</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Subspecialties</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTER -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" class="search-input" id="searchInput"
+          placeholder="Search specialty, condition, procedure…"
+          oninput="handleSearch()" />
+      </div>
+      <div class="filter-chips">
+        <button class="chip active" id="chip-all" onclick="filterBy('all', this)">All</button>
+        <button class="chip" id="chip-surgical" onclick="filterBy('surgical', this)">🔪 Surgical</button>
+        <button class="chip" id="chip-medical" onclick="filterBy('medical', this)">💊 Medical</button>
+        <button class="chip" id="chip-diagnostic" onclick="filterBy('diagnostic', this)">🔬 Diagnostic</button>
+        <button class="chip" id="chip-critical" onclick="filterBy('critical', this)">🚨 Critical Care</button>
+      </div>
+      <div class="results-count" id="resultsCount"></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main-section" id="specialties">
+    <div class="section-header">
+      <h2 class="section-title" id="sectionTitle">All Specialties</h2>
+      <div class="view-toggle">
+        <button class="view-btn active" id="gridViewBtn" onclick="setLayout('grid')" title="Grid view"><i class="fas fa-th"></i></button>
+        <button class="view-btn" id="listViewBtn" onclick="setLayout('list')" title="List view"><i class="fas fa-list"></i></button>
+      </div>
+    </div>
+    <div class="specialties-grid" id="specialtiesGrid"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon"><i class="fas fa-stethoscope"></i></div>
+          Med<span>Specialties</span>
+        </a>
+        <p>A comprehensive educational resource for medical students, practitioners, and anyone exploring the world of medicine. All information is for educational purposes only.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <ul>
+          <li><a href="#" onclick="filterBy('all')">All Specialties</a></li>
+          <li><a href="#" onclick="filterBy('surgical')">Surgical</a></li>
+          <li><a href="#" onclick="filterBy('medical')">Medical</a></li>
+          <li><a href="#" onclick="filterBy('diagnostic')">Diagnostic</a></li>
+          <li><a href="#" onclick="filterBy('critical')">Critical Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#">Medical Journals</a></li>
+          <li><a href="#">Clinical Guidelines</a></li>
+          <li><a href="#">Research Papers</a></li>
+          <li><a href="#">Career Paths</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 MedSpecialties. All rights reserved.</p>
+      <div class="footer-disclaimer"><i class="fas fa-info-circle"></i> For educational purposes only — not medical advice</div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <div class="modal-hero" id="modalHero">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <div class="modal-header-inner">
+          <div class="modal-icon" id="modalIcon"><i class="fas fa-user-md"></i></div>
+          <div class="modal-title-area">
+            <div class="modal-category" id="modalCategory">Category</div>
+            <h2 class="modal-title" id="modalTitle">Specialty</h2>
+          </div>
+        </div>
+      </div>
+      <nav class="modal-tabs" id="modalTabs">
+        <button class="modal-tab active" onclick="switchTab(0)"><i class="fas fa-info-circle"></i> Overview</button>
+        <button class="modal-tab" onclick="switchTab(1)"><i class="fas fa-list-ul"></i> Conditions & Procedures</button>
+        <button class="modal-tab" onclick="switchTab(2)"><i class="fas fa-layer-group"></i> Subspecialties</button>
+        <button class="modal-tab" onclick="switchTab(3)"><i class="fas fa-graduation-cap"></i> Training & Careers</button>
+      </nav>
+      <div class="modal-body" id="modalBody">
+        <div class="tab-panel active" id="tab0"></div>
+        <div class="tab-panel" id="tab1"></div>
+        <div class="tab-panel" id="tab2"></div>
+        <div class="tab-panel" id="tab3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    // ── DATA ──────────────────────────────────────────────────────────────
+    const specialties = [
+      { id:'anesthesiology', name:'Anesthesiology', icon:'fa-lungs', category:'critical', description:'Medical specialty focused on perioperative medicine, anesthesia, pain management, and critical care.', overview:'Anesthesiology is the branch of medicine concerned with the relief of pain and the administration of medication to aid in surgery and other medical procedures. Anesthesiologists are responsible for patient safety before, during, and after surgery.', conditions:['Acute pain','Chronic pain','Anesthesia complications','Critical care conditions'], procedures:['General anesthesia','Regional anesthesia','Local anesthesia','Sedation','Pain management interventions'], subspecialties:['Cardiac anesthesia','Pediatric anesthesia','Neuroanesthesia','Obstetric anesthesia','Critical care medicine','Pain medicine'], education:'4 years of medical school + 4 years of anesthesiology residency + optional 1-2 years fellowship for subspecialty training', career:'Hospital employment, private practice, academic medicine, research, pain management clinics' },
+      { id:'cardiology', name:'Cardiology', icon:'fa-heartbeat', category:'medical', description:'Branch of medicine dealing with disorders of the heart and blood vessels.', overview:'Cardiology is a medical specialty that deals with the diagnosis and treatment of conditions related to the heart and blood vessels. Cardiologists manage patients with heart disease, heart failure, arrhythmias, and congenital heart defects.', conditions:['Coronary artery disease','Heart failure','Arrhythmias','Valvular heart disease','Hypertension','Congenital heart defects'], procedures:['Echocardiogram','Cardiac catheterization','Electrophysiology studies','Pacemaker implantation','Cardiac stress test','Coronary angioplasty'], subspecialties:['Interventional cardiology','Electrophysiology','Heart failure and transplant cardiology','Adult congenital heart disease','Cardiovascular imaging','Preventive cardiology'], education:'4 years of medical school + 3 years internal medicine residency + 3 years cardiology fellowship + optional 1-2 years subspecialty', career:'Hospital practice, private clinics, academic medicine, research, cardiac rehabilitation centers' },
+      { id:'ctvs', name:'Cardiothoracic & Vascular Surgery (CTVS)', icon:'fa-heart', category:'surgical', description:'Surgical specialty focused on the heart, lungs, esophagus, and major blood vessels.', overview:'Cardiothoracic and Vascular Surgery treats diseases of the heart and lungs, including coronary artery disease, heart valve disorders, diseases of the great vessels, and congenital heart defects.', conditions:['Coronary artery disease','Heart valve disorders','Aortic aneurysms','Lung cancer','Esophageal cancer','Congenital heart defects'], procedures:['Coronary artery bypass grafting','Heart valve repair/replacement','Aortic aneurysm repair','Lung resection','Esophagectomy','Heart transplantation'], subspecialties:['Adult cardiac surgery','General thoracic surgery','Congenital cardiac surgery','Vascular surgery','Heart and lung transplantation','Minimally invasive cardiac surgery'], education:'4 years of medical school + 5-7 years general surgery residency + 2-3 years CTVS fellowship', career:'Hospital-based practice, academic surgery, specialized cardiac centers, research' },
+      { id:'dermatology', name:'Dermatology', icon:'fa-hand-holding-medical', category:'medical', description:'Branch of medicine dealing with the skin, nails, hair, and mucous membranes.', overview:'Dermatology is a medical specialty focused on the diagnosis and treatment of diseases of the skin, hair, nails, and mucous membranes. Dermatologists manage both medical and cosmetic conditions.', conditions:['Acne','Eczema','Psoriasis','Skin cancer','Infections','Allergic reactions','Hair loss'], procedures:['Skin biopsy','Cryotherapy','Laser therapy','Dermabrasion','Chemical peels','Mohs surgery'], subspecialties:['Mohs surgery','Dermatopathology','Pediatric dermatology','Cosmetic dermatology','Dermatologic immunology','Teledermatology'], education:'4 years of medical school + 3 years dermatology residency + optional 1-2 years fellowship', career:'Private practice, hospital practice, academic medicine, research, cosmetic clinics' },
+      { id:'dental', name:'Dental Medicine', icon:'fa-tooth', category:'surgical', description:'Branch of medicine focusing on diagnosis, prevention, and treatment of oral cavity diseases.', overview:'Dental Medicine encompasses the diagnosis and treatment of diseases, disorders, and conditions of the oral cavity, maxillofacial area, and adjacent structures. It includes both surgical and non-surgical approaches to oral health.', conditions:['Dental caries','Periodontal disease','Oral cancer','Malocclusion','TMJ disorders','Oral infections'], procedures:['Dental fillings','Root canal therapy','Tooth extraction','Dental implants','Orthodontic treatment','Oral surgery'], subspecialties:['Oral and maxillofacial surgery','Orthodontics','Endodontics','Periodontics','Prosthodontics','Pediatric dentistry'], education:'4 years of dental school + optional 2-6 years of residency for surgical specialties', career:'Private practice, hospital dentistry, academic dentistry, research, public health' },
+      { id:'ent', name:'ENT (Otolaryngology)', icon:'fa-head-side-mask', category:'surgical', description:'Surgical specialty focusing on the ear, nose, throat, and related structures of the head and neck.', overview:'Otolaryngology, commonly known as ENT, is a medical specialty that focuses on the diagnosis and treatment of disorders of the ear, nose, throat, and related structures of the head and neck.', conditions:['Hearing loss','Sinusitis','Tonsillitis','Voice disorders','Head and neck cancer','Balance disorders'], procedures:['Tympanoplasty','Sinus surgery','Tonsillectomy','Laryngoscopy','Head and neck cancer surgery','Cochlear implantation'], subspecialties:['Otology/Neurotology','Rhinology','Laryngology','Head and neck surgery','Facial plastic and reconstructive surgery','Pediatric otolaryngology'], education:'4 years of medical school + 5 years otolaryngology residency + optional 1-2 years fellowship', career:'Private practice, hospital practice, academic medicine, research, specialized ENT centers' },
+      { id:'head-neck-oncosurgery', name:'Head & Neck Oncosurgery', icon:'fa-user-injured', category:'surgical', description:'Surgical specialty focused on the treatment of tumors and cancers in the head and neck region.', overview:'Head and Neck Oncosurgery is a specialized surgical field dealing with the diagnosis and treatment of benign and malignant tumors of the head and neck region, including the mouth, throat, larynx, sinuses, and salivary glands.', conditions:['Oral cancer','Throat cancer','Laryngeal cancer','Salivary gland tumors','Thyroid cancer','Skin cancer of head and neck'], procedures:['Tumor resection','Neck dissection','Reconstructive surgery','Microvascular free flap reconstruction','Laryngectomy','Maxillectomy'], subspecialties:['Microvascular reconstruction','Robotic head and neck surgery','Skull base surgery','Thyroid and parathyroid surgery'], education:'4 years of medical school + 5-7 years general surgery residency + 2-3 years head and neck surgical oncology fellowship', career:'Cancer centers, academic surgery, research, multidisciplinary oncology teams' },
+      { id:'forensic-medicine', name:'Forensic Medicine & Toxicology', icon:'fa-microscope', category:'diagnostic', description:'Medical specialty applying medical knowledge to legal issues and investigation of deaths.', overview:'Forensic Medicine and Toxicology involves the application of medical knowledge to legal proceedings and the investigation of deaths, injuries, and other medical conditions that may have legal implications.', conditions:['Unexplained deaths','Injuries','Poisoning','Drug-related deaths','Assault cases','Medical malpractice'], procedures:['Autopsy','Toxicology screening','DNA analysis','Injury documentation','Age estimation','Sex determination'], subspecialties:['Forensic pathology','Clinical forensic medicine','Forensic toxicology','Forensic anthropology','Forensic genetics'], education:'4 years of medical school + 3 years residency in pathology or forensic medicine + additional fellowship training', career:'Government medical examiner offices, law enforcement agencies, academic institutions, private consulting' },
+      { id:'gastroenterology', name:'Gastroenterology', icon:'fa-stomach', category:'medical', description:'Medical specialty focused on the digestive system and its disorders.', overview:'Gastroenterology is a medical specialty that focuses on the diagnosis and treatment of conditions affecting the digestive system, including the esophagus, stomach, small intestine, colon, rectum, pancreas, gallbladder, and liver.', conditions:['GERD','IBS','IBD','Hepatitis','Pancreatitis','Gallstones','GI cancers'], procedures:['Endoscopy','Colonoscopy','ERCP','Liver biopsy','Capsule endoscopy','Manometry'], subspecialties:['Hepatology','Inflammatory bowel disease','Advanced endoscopy','Motility disorders','Transplant hepatology'], education:'4 years of medical school + 3 years internal medicine residency + 3 years gastroenterology fellowship + optional 1-2 years subspecialty', career:'Hospital practice, private clinics, academic medicine, research, endoscopy centers' },
+      { id:'general-medicine', name:'General Medicine (Internal Medicine)', icon:'fa-user-md', category:'medical', description:'Medical specialty focused on the diagnosis and treatment of diseases in adults.', overview:'General Medicine, also known as Internal Medicine, is a medical specialty focused on the diagnosis, treatment, and prevention of diseases in adults. Internists are skilled in managing complex illnesses and multisystem diseases.', conditions:['Diabetes','Hypertension','Infectious diseases','Autoimmune disorders','Metabolic syndromes','Multisystem diseases'], procedures:['Comprehensive health assessment','Diagnostic testing','Chronic disease management','Preventive care','Coordination of specialist care'], subspecialties:['Cardiology','Endocrinology','Gastroenterology','Hematology','Infectious disease','Nephrology','Oncology','Pulmonology','Rheumatology'], education:'4 years of medical school + 3 years internal medicine residency + optional 2-3 years fellowship for subspecialty', career:'Hospital practice, private clinics, academic medicine, research, primary care' },
+      { id:'general-surgery', name:'General Surgery', icon:'fa-procedures', category:'surgical', description:'Surgical specialty focusing on abdominal contents, endocrine glands, and related structures.', overview:'General Surgery is a surgical specialty that focuses on abdominal contents including the esophagus, stomach, small intestine, large intestine, liver, pancreas, gallbladder, appendix and bile ducts, and often the thyroid gland.', conditions:['Appendicitis','Hernias','Gallbladder disease','Breast cancer','Colon cancer','Stomach cancer','Pancreatitis'], procedures:['Appendectomy','Cholecystectomy','Hernia repair','Mastectomy','Colectomy','Gastrectomy','Pancreatectomy'], subspecialties:['Breast surgery','Colorectal surgery','Endocrine surgery','Hepatobiliary surgery','Surgical oncology','Trauma surgery','Vascular surgery','Minimally invasive surgery'], education:'4 years of medical school + 5 years general surgery residency + optional 1-3 years fellowship for subspecialty', career:'Hospital practice, private practice, academic surgery, research, trauma centers' },
+      { id:'nephrology', name:'Nephrology', icon:'fa-kidney', category:'medical', description:'Medical specialty focused on kidney health and the treatment of kidney diseases.', overview:'Nephrology is a medical specialty that focuses on the diagnosis and treatment of kidney diseases, including electrolyte disturbances, hypertension, and the care of patients requiring renal replacement therapy.', conditions:['Chronic kidney disease','Acute kidney injury','Glomerulonephritis','Polycystic kidney disease','Kidney stones','Hypertension'], procedures:['Kidney biopsy','Dialysis','Kidney transplantation','Plasmapheresis','Hemofiltration','Peritoneal dialysis'], subspecialties:['Interventional nephrology','Transplant nephrology','Onconephrology','Pediatric nephrology','Glomerular disease'], education:'4 years of medical school + 3 years internal medicine residency + 2-3 years nephrology fellowship + optional subspecialty', career:'Hospital practice, dialysis centers, transplant centers, academic medicine, research' },
+      { id:'obstetrics-gynecology', name:'Obstetrics & Gynecology (OB/GYN)', icon:'fa-female', category:'surgical', description:'Medical specialty combining obstetrics (pregnancy, childbirth) and gynecology (female reproductive system).', overview:'Obstetrics and Gynecology encompasses both obstetrics (covering pregnancy, childbirth, and the postpartum period) and gynecology (covering the health of the female reproductive system).', conditions:['Pregnancy complications','Infertility','Menstrual disorders','Pelvic organ prolapse','Gynecologic cancers','Endometriosis'], procedures:['Prenatal care','Delivery (vaginal and C-section)','Hysterectomy','Oophorectomy','Fertility treatments','Colposcopy'], subspecialties:['Maternal-fetal medicine','Reproductive endocrinology and infertility','Gynecologic oncology','Urogynecology','Minimally invasive gynecologic surgery','Adolescent gynecology'], education:'4 years of medical school + 4 years OB/GYN residency + optional 2-3 years fellowship for subspecialty', career:'Private practice, hospital practice, academic medicine, research, fertility clinics' },
+      { id:'gynae-oncology', name:'Gynae-Oncology', icon:'fa-ribbon', category:'surgical', description:'Surgical specialty focused on cancers of the female reproductive system.', overview:'Gynecologic Oncology is a specialized field of medicine that focuses on cancers of the female reproductive system, including ovarian cancer, uterine cancer, vaginal cancer, cervical cancer, and vulvar cancer.', conditions:['Ovarian cancer','Uterine cancer','Cervical cancer','Vaginal cancer','Vulvar cancer','Gestational trophoblastic disease'], procedures:['Radical hysterectomy','Oophorectomy','Lymphadenectomy','Cytoreductive surgery','Fertility-preserving surgery','Chemotherapy administration'], subspecialties:['Minimally invasive gynecologic oncology surgery','Fertility preservation','Hereditary cancer syndromes'], education:'4 years of medical school + 4 years OB/GYN residency + 2-3 years gynecologic oncology fellowship', career:'Cancer centers, academic medicine, research, multidisciplinary oncology teams' },
+      { id:'ophthalmology', name:'Ophthalmology', icon:'fa-eye', category:'surgical', description:'Medical specialty focused on the diagnosis and treatment of eye disorders.', overview:'Ophthalmology is a medical specialty that deals with the diagnosis and treatment of eye disorders. Ophthalmologists provide total eye care, including vision services, medical and surgical eye care.', conditions:['Cataracts','Glaucoma','Macular degeneration','Diabetic retinopathy','Refractive errors','Eye infections'], procedures:['Cataract surgery','LASIK','Glaucoma surgery','Retinal surgery','Corneal transplantation','Eye muscle surgery'], subspecialties:['Retina and vitreous','Glaucoma','Cornea and external disease','Pediatric ophthalmology','Neuro-ophthalmology','Oculoplastics','Uveitis'], education:'4 years of medical school + 1 year internship + 3 years ophthalmology residency + optional 1-2 years fellowship', career:'Private practice, hospital practice, academic medicine, research, specialized eye centers' },
+      { id:'orthopaedics', name:'Orthopaedics', icon:'fa-bone', category:'surgical', description:'Medical specialty focused on the musculoskeletal system.', overview:'Orthopaedics is a medical specialty that focuses on the diagnosis, treatment, rehabilitation, and prevention of injuries and diseases of the musculoskeletal system, including bones, joints, ligaments, tendons, muscles, and nerves.', conditions:['Fractures','Arthritis','Back pain','Sports injuries','Bone tumors','Congenital deformities'], procedures:['Joint replacement','Fracture fixation','Arthroscopy','Spinal surgery','Ligament reconstruction','Amputation'], subspecialties:['Spine surgery','Joint replacement','Sports medicine','Hand surgery','Foot and ankle surgery','Pediatric orthopaedics','Orthopaedic oncology','Trauma'], education:'4 years of medical school + 5 years orthopaedic surgery residency + optional 1-2 years fellowship', career:'Private practice, hospital practice, academic medicine, research, sports medicine centers' },
+      { id:'oncology', name:'Oncology', icon:'fa-ribbon', category:'medical', description:'Medical specialty focused on the diagnosis and treatment of cancer.', overview:'Oncology is a branch of medicine that deals with the prevention, diagnosis, and treatment of cancer. Oncologists specialize in managing cancer patients through medical, surgical, or radiation-based approaches.', conditions:['Various cancers','Benign tumors','Precancerous conditions','Cancer complications','Cancer-related pain'], procedures:['Chemotherapy','Radiation therapy','Immunotherapy','Targeted therapy','Hormone therapy','Bone marrow transplantation'], subspecialties:['Medical oncology','Radiation oncology','Surgical oncology','Pediatric oncology','Hematologic oncology','Gynecologic oncology','Neuro-oncology'], education:'4 years of medical school + 3 years internal medicine residency + 2-3 years oncology fellowship + additional subspecialty training', career:'Cancer centers, hospital practice, academic medicine, research, pharmaceutical industry' },
+      { id:'pediatrics', name:'Pediatrics', icon:'fa-baby', category:'medical', description:'Medical specialty focused on the medical care of infants, children, and adolescents.', overview:'Pediatrics is the branch of medicine dealing with the health and medical care of infants, children, and adolescents from birth up to the age of 18. Pediatricians manage the physical, behavioral, and mental health of children.', conditions:['Childhood infections','Asthma','Allergies','Developmental disorders','Genetic conditions','Pediatric cancers'], procedures:['Vaccinations','Developmental screenings','Pediatric physical examinations','Newborn care','Growth monitoring'], subspecialties:['Pediatric cardiology','Pediatric neurology','Pediatric gastroenterology','Pediatric pulmonology','Pediatric endocrinology','Neonatology','Pediatric emergency medicine','Developmental-behavioral pediatrics'], education:'4 years of medical school + 3 years pediatric residency + optional 2-3 years fellowship for subspecialty', career:'Private practice, hospital practice, academic medicine, research, community health centers' },
+      { id:'pediatric-surgery', name:'Pediatric Surgery', icon:'fa-child', category:'surgical', description:'Surgical specialty focused on the surgical care of infants, children, and adolescents.', overview:'Pediatric Surgery is a subspecialty of surgery involving the surgery of fetuses, infants, children, adolescents, and young adults. Pediatric surgeons specialize in the surgical care of children, which requires unique skills and knowledge.', conditions:['Congenital anomalies','Pediatric tumors','Traumatic injuries','Abdominal emergencies','Chest conditions','Urological problems'], procedures:['Repair of congenital defects','Tumor removal','Trauma surgery','Abdominal surgery','Chest surgery','Minimal access surgery'], subspecialties:["Neonatal surgery","Pediatric cardiothoracic surgery","Pediatric urology","Pediatric neurosurgery","Pediatric plastic surgery","Pediatric orthopedic surgery"], education:"4 years of medical school + 5 years general surgery residency + 2 years pediatric surgery fellowship", career:"Children's hospitals, academic medicine, research, specialized pediatric surgical centers" },
+      { id:'physiotherapy', name:'Physiotherapy', icon:'fa-wheelchair', category:'medical', description:'Healthcare profession focused on restoring movement and function through exercise and manual therapy.', overview:'Physiotherapy, also known as physical therapy, is a healthcare profession that helps people affected by injury, illness, or disability through movement and exercise, manual therapy, education, and advice.', conditions:['Musculoskeletal injuries','Neurological conditions','Cardiopulmonary conditions','Sports injuries','Post-operative rehabilitation','Chronic pain'], procedures:['Therapeutic exercise','Manual therapy','Electrotherapy','Hydrotherapy','Respiratory physiotherapy','Gait training'], subspecialties:['Orthopedic physiotherapy','Neurological physiotherapy','Cardiopulmonary physiotherapy','Pediatric physiotherapy','Sports physiotherapy','Geriatric physiotherapy'], education:"Bachelor's degree in physiotherapy (3-4 years) + optional Master's or Doctoral degree for specialization", career:'Hospitals, private clinics, rehabilitation centers, sports teams, community health centers, research' },
+      { id:'plastic-surgery', name:'Plastic & Reconstructive Surgery & Burns', icon:'fa-hand-holding-water', category:'surgical', description:'Surgical specialty focused on restoring form and function to the body, including burn care.', overview:'Plastic and Reconstructive Surgery is a surgical specialty dealing with the restoration, reconstruction, or alteration of the human body. It includes cosmetic surgery, reconstructive surgery, craniofacial surgery, hand surgery, microsurgery, and burn treatment.', conditions:['Burns','Congenital deformities','Traumatic injuries','Cancer reconstruction','Hand injuries','Scars'], procedures:['Skin grafting','Flap surgery','Microsurgery','Scar revision','Burn care','Reconstructive surgery'], subspecialties:['Craniofacial surgery','Hand surgery','Microsurgery','Burn surgery','Aesthetic surgery','Pediatric plastic surgery'], education:'4 years of medical school + 5-7 years general surgery residency + 2-3 years plastic surgery fellowship', career:'Hospital practice, private practice, burn centers, academic medicine, research' },
+      { id:'pmr', name:'Physical Medicine & Rehabilitation (PMR)', icon:'fa-accessible-icon', category:'medical', description:'Medical specialty focused on restoring function for people with physical disabilities.', overview:'Physical Medicine and Rehabilitation (PMR), also known as physiatry, is a medical specialty that aims to enhance and restore functional ability and quality of life to those with physical impairments or disabilities.', conditions:['Spinal cord injuries','Brain injuries','Stroke','Chronic pain','Musculoskeletal injuries','Neuromuscular disorders'], procedures:['Electrodiagnostic medicine','Spinal injections','Pain management procedures','Prosthetics and orthotics','Assistive technology','Therapeutic exercise prescription'], subspecialties:['Spinal cord injury medicine','Brain injury medicine','Pain medicine','Sports medicine','Pediatric rehabilitation medicine','Neuromuscular medicine'], education:'4 years of medical school + 4 years PMR residency + optional 1-2 years fellowship for subspecialty', career:'Rehabilitation hospitals, outpatient clinics, academic medicine, research, specialized rehabilitation centers' },
+      { id:'psychiatry', name:'Psychiatry', icon:'fa-brain', category:'medical', description:'Medical specialty focused on diagnosis, prevention, and treatment of mental, emotional, and behavioral disorders.', overview:'Psychiatry is the medical specialty devoted to the diagnosis, prevention, and treatment of mental, emotional, and behavioral disorders. Psychiatrists are medical doctors who evaluate patients to determine the nature and origin of their symptoms.', conditions:['Depression','Anxiety disorders','Schizophrenia','Bipolar disorder','Eating disorders','Addiction'], procedures:['Psychiatric evaluation','Psychotherapy','Medication management','Electroconvulsive therapy','Transcranial magnetic stimulation'], subspecialties:['Child and adolescent psychiatry','Geriatric psychiatry','Addiction psychiatry','Forensic psychiatry','Consultation-liaison psychiatry','Sleep medicine'], education:'4 years of medical school + 4 years psychiatry residency + optional 1-2 years fellowship for subspecialty', career:'Private practice, hospitals, mental health centers, academic medicine, research, correctional facilities' },
+      { id:'respiratory-medicine', name:'Respiratory Medicine (Pulmonology)', icon:'fa-lungs', category:'medical', description:'Medical specialty focused on the diagnosis and treatment of diseases of the respiratory system.', overview:'Respiratory Medicine, also known as Pulmonology, is a medical specialty that deals with diseases involving the respiratory tract. Pulmonologists are specially trained in diseases and conditions of the chest, particularly pneumonia, asthma, tuberculosis, emphysema, and complicated chest infections.', conditions:['Asthma','COPD','Pneumonia','Lung cancer','Sleep apnea','Pulmonary hypertension'], procedures:['Pulmonary function tests','Bronchoscopy','Thoracentesis','Sleep studies','Chest tube insertion','Pleural biopsy'], subspecialties:['Interventional pulmonology','Sleep medicine','Critical care medicine','Pulmonary hypertension','Cystic fibrosis','Lung transplantation'], education:'4 years of medical school + 3 years internal medicine residency + 2-3 years pulmonology fellowship + optional subspecialty', career:'Hospital practice, private clinics, sleep centers, academic medicine, research, pulmonary rehabilitation centers' },
+      { id:'urology', name:'Urology', icon:'fa-user', category:'surgical', description:'Surgical specialty focused on the urinary tract and male reproductive system.', overview:'Urology is a surgical specialty that deals with the treatment of conditions involving the male and female urinary tract and the male reproductive organs. Urologists diagnose and treat diseases of the urinary tract in both men and women.', conditions:['Kidney stones','Urinary tract infections','Prostate conditions','Bladder cancer','Erectile dysfunction','Infertility'], procedures:['Cystoscopy','Prostatectomy','Nephrectomy','Vasectomy','Lithotripsy','Circumcision'], subspecialties:['Urologic oncology','Female pelvic medicine and reconstructive surgery','Male infertility','Pediatric urology','Renal transplantation','Endourology'], education:'4 years of medical school + 5 years urology residency + optional 1-2 years fellowship for subspecialty', career:'Private practice, hospital practice, academic medicine, research, specialized urology centers' },
+      { id:'trauma-emergency', name:'Trauma & Emergency Medicine', icon:'fa-ambulance', category:'critical', description:'Medical specialty focused on the immediate evaluation, diagnosis, and treatment of acute illnesses and injuries.', overview:'Emergency Medicine is a medical specialty focused on the care of undifferentiated, unscheduled patients with acute illnesses or injuries requiring immediate medical attention. Trauma Medicine specifically deals with traumatic injuries.', conditions:['Acute medical conditions','Traumatic injuries','Life-threatening emergencies','Critical care conditions'], procedures:['Emergency resuscitation','Trauma assessment','Advanced life support','Emergency procedures','Wound care','Fracture management'], subspecialties:['Toxicology','Pediatric emergency medicine','Sports medicine','Critical care medicine','Wilderness medicine','Disaster medicine'], education:'4 years of medical school + 3-4 years emergency medicine residency + optional 1-2 years fellowship', career:'Emergency departments, trauma centers, academic medicine, research, pre-hospital emergency services' },
+      { id:'neurosurgery', name:'Neurosurgery', icon:'fa-head-side-virus', category:'surgical', description:'Surgical specialty focused on the diagnosis and surgical treatment of disorders of the nervous system.', overview:'Neurosurgery is a medical specialty concerned with the prevention, diagnosis, and surgical treatment of disorders affecting any portion of the nervous system including the brain, spinal cord, peripheral nerves, and cerebrovascular system.', conditions:['Brain tumors','Spinal disorders','Stroke','Epilepsy','Hydrocephalus','Traumatic brain injury'], procedures:['Craniotomy','Spinal surgery','Aneurysm clipping','Deep brain stimulation','Epilepsy surgery','Tumor resection'], subspecialties:['Spine surgery','Neuro-oncology','Functional neurosurgery','Pediatric neurosurgery','Cerebrovascular surgery','Skull base surgery','Peripheral nerve surgery'], education:'4 years of medical school + 7 years neurosurgery residency + optional 1-2 years fellowship for subspecialty', career:'Hospital practice, academic medicine, research, specialized neurosurgical centers' },
+      { id:'dialysis', name:'Dialysis Medicine', icon:'fa-tint', category:'critical', description:'Medical specialty focused on the treatment of patients with kidney failure through dialysis.', overview:'Dialysis Medicine is a specialized field within nephrology that focuses on the treatment of patients with kidney failure through dialysis. This specialty involves the management of hemodialysis, peritoneal dialysis, and other renal replacement therapies.', conditions:['End-stage renal disease','Acute kidney injury','Fluid overload','Electrolyte imbalances','Uremic complications'], procedures:['Hemodialysis','Peritoneal dialysis','Vascular access creation','Dialysis catheter placement','Continuous renal replacement therapy'], subspecialties:['Home dialysis','Pediatric dialysis','Critical care nephrology','Interventional nephrology'], education:'4 years of medical school + 3 years internal medicine residency + 2-3 years nephrology fellowship with additional dialysis training', career:'Dialysis centers, hospitals, academic medicine, research, home dialysis programs' },
+      { id:'ahu', name:'Artificial Heart & Uterus (AHU)', icon:'fa-heart', category:'surgical', description:'Specialized field focused on artificial organ transplantation and support systems.', overview:'Artificial Heart and Uterus (AHU) is a highly specialized field that deals with the implantation and management of artificial heart support systems and artificial uterus technology. This cutting-edge specialty combines elements of cardiology, transplant surgery, and reproductive medicine.', conditions:['End-stage heart failure','Uterine factor infertility','Bridge to transplantation','Cardiogenic shock'], procedures:['LVAD implantation','Total artificial heart implantation','Artificial uterus transplantation','Device management','Post-operative care'], subspecialties:['Mechanical circulatory support','Artificial organ technology','Transplant immunology','Reproductive technology'], education:'4 years of medical school + 5-7 years general or cardiac surgery residency + 2-3 years specialized fellowship in artificial organs/transplantation', career:'Specialized transplant centers, academic medicine, research, device development' },
+      { id:'audiometry', name:'Audiometry & Hearing Sciences', icon:'fa-assistive-listening-systems', category:'diagnostic', description:'Healthcare specialty focused on hearing and balance disorders.', overview:'Audiometry and Hearing Sciences is a healthcare specialty concerned with the assessment and management of hearing and balance disorders. Audiologists are healthcare professionals who provide patient-centered care in the prevention, identification, diagnosis, and evidence-based treatment of hearing, balance, and other auditory disorders.', conditions:['Hearing loss','Tinnitus','Balance disorders','Auditory processing disorders','Congenital hearing loss'], procedures:['Audiometry testing','Tympanometry','Otoacoustic emissions testing','Auditory brainstem response testing','Vestibular testing','Hearing aid fitting'], subspecialties:['Pediatric audiology','Cochlear implants','Tinnitus management','Vestibular assessment and management','Industrial audiology'], education:"Master's or Doctoral degree in Audiology (Au.D.) + clinical fellowship + state licensure", career:'Hospitals, private practice, schools, ENT clinics, research, hearing aid manufacturers' },
+      { id:'icu', name:'Intensive Care Unit (ICU) Medicine', icon:'fa-procedures', category:'critical', description:'Medical specialty focused on the care of critically ill patients requiring intensive monitoring.', overview:'Intensive Care Unit (ICU) Medicine, also known as Critical Care Medicine, is a medical specialty that deals with seriously or critically ill patients who have, are at risk of, or are recovering from conditions that may be life-threatening.', conditions:['Sepsis','Respiratory failure','Multi-organ failure','Shock','Severe trauma','Post-operative complications'], procedures:['Mechanical ventilation','Hemodynamic monitoring','Renal replacement therapy','Advanced life support','Procedural sedation','Nutritional support'], subspecialties:['Surgical critical care','Neurocritical care','Cardiac critical care','Pediatric critical care','Trauma critical care'], education:'4 years of medical school + 3 years residency in anesthesiology, surgery, or internal medicine + 2-3 years critical care fellowship', career:'ICUs in hospitals, trauma centers, academic medicine, research, critical care transport' },
+      { id:'gdmo', name:'General Duty Medical Officer (GDMO)', icon:'fa-user-nurse', category:'medical', description:'Medical professional providing general medical care across diverse healthcare settings.', overview:'A General Duty Medical Officer (GDMO) is a medical professional who provides general medical care in various healthcare settings. GDMOs are often the first point of contact for patients and are responsible for initial diagnosis, treatment, and referral to specialists when necessary.', conditions:['Common illnesses','Minor injuries','Preventive care','Chronic disease management','Health education'], procedures:['General medical examinations','Minor surgical procedures','Vaccinations','Health screenings','Emergency first aid','Referral to specialists'], subspecialties:['Rural medicine','Occupational health','Emergency medicine','Public health','Travel medicine'], education:'4 years of medical school + 1 year internship + optional residency training for specialization', career:'Government health facilities, hospitals, clinics, community health centers, military medicine, corporate health' }
+    ];
+
+    // ── STATE ──────────────────────────────────────────────────────────────
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentLayout = 'grid';
+    let activeTabIndex = 0;
+
+    // ── INIT ──────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('statTotal').textContent = specialties.length;
+      document.getElementById('navCount').textContent = specialties.length;
+      render();
+    });
+
+    // ── RENDER CARDS ──────────────────────────────────────────────────────
+    function render() {
+      const grid = document.getElementById('specialtiesGrid');
+      const search = currentSearch.toLowerCase();
+
+      let filtered = specialties.filter(s => {
+        const matchCat = currentCategory === 'all' || s.category === currentCategory;
+        const matchSearch = !search ||
+          s.name.toLowerCase().includes(search) ||
+          s.description.toLowerCase().includes(search) ||
+          (Array.isArray(s.conditions) ? s.conditions.some(c => c.toLowerCase().includes(search)) : s.conditions.toLowerCase().includes(search)) ||
+          s.procedures.some(p => p.toLowerCase().includes(search)) ||
+          s.subspecialties.some(sub => sub.toLowerCase().includes(search));
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('resultsCount').innerHTML =
+        `<strong>${filtered.length}</strong> of ${specialties.length} specialties`;
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="no-results">
+          <i class="fas fa-search-minus"></i>
+          <h3>No specialties found</h3>
+          <p>Try different search terms or reset your filters.</p>
+        </div>`;
+        return;
+      }
+
+      filtered.forEach((s, idx) => {
+        const card = document.createElement('div');
+        card.className = `specialty-card category-${s.category}`;
+        card.setAttribute('data-category', s.category);
+        card.style.animationDelay = `${idx * 0.04}s`;
+        card.onclick = () => openModal(s);
+
+        const tags = s.subspecialties.slice(0, 3);
+        const extra = s.subspecialties.length - 3;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="card-icon"><i class="fas ${s.icon}"></i></div>
+            <div class="card-title-area">
+              <span class="card-category-badge">${s.category === 'critical' ? 'Critical Care' : s.category.charAt(0).toUpperCase() + s.category.slice(1)}</span>
+              <div class="card-name">${s.name}</div>
+            </div>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+          <p class="card-desc">${s.description}</p>
+          <div class="card-tags">
+            ${tags.map(t => `<span class="card-tag">${t}</span>`).join('')}
+            ${extra > 0 ? `<span class="card-tag">+${extra} more</span>` : ''}
+          </div>`;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ── FILTER ──────────────────────────────────────────────────────────
+    function filterBy(cat, el) {
+      currentCategory = cat;
+
+      // Update chips
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active', 'surgical','medical','diagnostic','critical'));
+      const chip = el || document.getElementById('chip-' + cat);
+      if (chip) { chip.classList.add('active'); if (cat !== 'all') chip.classList.add(cat); }
+
+      // Update nav tabs
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+      // Update section title
+      const titles = { all: 'All Specialties', surgical: 'Surgical Specialties', medical: 'Medical Specialties', diagnostic: 'Diagnostic Specialties', critical: 'Critical Care Specialties' };
+      document.getElementById('sectionTitle').textContent = titles[cat] || 'All Specialties';
+
+      render();
+    }
+
+    function switchView(cat) {
+      filterBy(cat);
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function handleSearch() {
+      currentSearch = document.getElementById('searchInput').value;
+      render();
+    }
+
+    function setLayout(type) {
+      currentLayout = type;
+      const grid = document.getElementById('specialtiesGrid');
+      grid.classList.toggle('list-view', type === 'list');
+      document.getElementById('gridViewBtn').classList.toggle('active', type === 'grid');
+      document.getElementById('listViewBtn').classList.toggle('active', type === 'list');
+    }
+
+    // ── MODAL ──────────────────────────────────────────────────────────
+    function openModal(s) {
+      activeTabIndex = 0;
+
+      document.getElementById('modalIcon').innerHTML = `<i class="fas ${s.icon}"></i>`;
+      document.getElementById('modalCategory').textContent = s.category === 'critical' ? 'Critical Care' : s.category.charAt(0).toUpperCase() + s.category.slice(1);
+      document.getElementById('modalTitle').textContent = s.name;
+
+      // Build tab content
+      const conditions = Array.isArray(s.conditions) ? s.conditions : s.conditions.split(',').map(c => c.trim());
+      const career_items = s.career.split(',').map(c => c.trim());
+
+      // Education steps parsed
+      const eduSteps = s.education.split('+').map(e => e.trim());
+
+      document.getElementById('tab0').innerHTML = `
+        <p class="overview-text">${s.overview}</p>
+        <div class="info-card-row">
+          <div class="info-mini-card">
+            <div class="imc-label"><i class="fas fa-tag"></i> Category</div>
+            <div class="imc-value">${s.category === 'critical' ? 'Critical Care Medicine' : s.category.charAt(0).toUpperCase() + s.category.slice(1) + ' Specialty'}</div>
+          </div>
+          <div class="info-mini-card">
+            <div class="imc-label"><i class="fas fa-layer-group"></i> Subspecialties</div>
+            <div class="imc-value">${s.subspecialties.length} recognized subspecialties</div>
+          </div>
+          <div class="info-mini-card">
+            <div class="imc-label"><i class="fas fa-stethoscope"></i> Conditions Treated</div>
+            <div class="imc-value">${conditions.length}+ key conditions</div>
+          </div>
+          <div class="info-mini-card">
+            <div class="imc-label"><i class="fas fa-tools"></i> Procedures</div>
+            <div class="imc-value">${s.procedures.length}+ core procedures</div>
+          </div>
+        </div>`;
+
+      document.getElementById('tab1').innerHTML = `
+        <div class="two-col-lists">
+          <div class="list-group">
+            <div class="list-group-title"><i class="fas fa-stethoscope"></i> Conditions Treated</div>
+            <ul class="list-items">
+              ${conditions.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="list-group">
+            <div class="list-group-title"><i class="fas fa-syringe"></i> Procedures & Diagnostics</div>
+            <ul class="list-items">
+              ${s.procedures.map(p => `<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+        </div>`;
+
+      document.getElementById('tab2').innerHTML = `
+        <div class="sub-grid">
+          ${s.subspecialties.map(sub => `<div class="sub-card"><i class="fas fa-circle-notch"></i>${sub}</div>`).join('')}
+        </div>`;
+
+      document.getElementById('tab3').innerHTML = `
+        <div class="career-section">
+          <h4><i class="fas fa-graduation-cap"></i> Training Pathway</h4>
+          <div class="training-steps">
+            ${eduSteps.map((step, i) => `<div class="training-step"><div class="step-num">${i+1}</div><div class="step-text">${step}</div></div>`).join('')}
+          </div>
+        </div>
+        <div class="career-section">
+          <h4><i class="fas fa-briefcase"></i> Career Opportunities</h4>
+          <div class="career-text">${s.career}</div>
+        </div>`;
+
+      // Reset tabs
+      document.querySelectorAll('.modal-tab').forEach((t, i) => t.classList.toggle('active', i === 0));
+      document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === 0));
+
+      document.getElementById('modalOverlay').classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function switchTab(idx) {
+      activeTabIndex = idx;
+      document.querySelectorAll('.modal-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+      document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+    }
+
+    // ── KEYBOARD ──────────────────────────────────────────────────────
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ── SCROLL TO TOP ──────────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // ── SEARCH DEBOUNCE ─────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      const inp = document.getElementById('searchInput');
+      inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; currentSearch = ''; render(); } });
+    });
+  </script>
+</body>
+</html>
